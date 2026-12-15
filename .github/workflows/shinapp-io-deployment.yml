@@ -5,7 +5,6 @@ on:
     branches:
       - dev
       - main
-      - fix-deployment
 
 jobs:
   deploy:
@@ -76,7 +75,7 @@ jobs:
           DEPLOY_URL: ${{ github.ref == 'refs/heads/main' && secrets.MAIN_URL || secrets.DEV_URL }}
         run: |
           .libPaths(c(Sys.getenv("R_TOOLS_LIB"), .libPaths()))
-          
+
           rsconnect::setAccountInfo(
             name = Sys.getenv("SHINYAPPS_NAME"),
             token = Sys.getenv("SHINYAPPS_TOKEN"),
